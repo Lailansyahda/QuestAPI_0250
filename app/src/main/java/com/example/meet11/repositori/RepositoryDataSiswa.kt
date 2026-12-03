@@ -5,8 +5,10 @@ import com.example.meet11.modeldata.DataSiswa
 
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa() : List<DataSiswa>
-    suspend fun postDataSiswa(dataSiswa: DataSiswa) :retrofit2.Response
-    <Void>
+    suspend fun postDataSiswa(dataSiswa: DataSiswa) :retrofit2.Response<Void>
+
+    suspend fun  getStatusSiswa(id:Int) : DataSiswa
+
 }
 
 class JaringanRepositoryDataSiswa(
