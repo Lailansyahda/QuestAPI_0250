@@ -2,6 +2,7 @@ package com.example.meet11.repositori
 
 import com.example.meet11.apiservice.ServiceApiSiswa
 import com.example.meet11.modeldata.DataSiswa
+import retrofit2.Response
 
 interface RepositoryDataSiswa {
     suspend fun getDataSiswa() : List<DataSiswa>
@@ -22,5 +23,6 @@ class JaringanRepositoryDataSiswa(
     .Response<Void> = serviceApiSiswa.postSiswa(dataSiswa)
 
     override suspend fun getSatuSiswa(id: Int): DataSiswa = serviceApiSiswa.getSatuSiswa(id)
-    }
+    override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa):retrofit2.Response<Void> = serviceApiSiswa.editSatuSiswa(id, dataSiswa)
+
 }
