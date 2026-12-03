@@ -1,3 +1,4 @@
+
 package com.example.meet11.view
 
 import androidx.compose.foundation.layout.padding
@@ -19,8 +20,12 @@ fun EditSiswaScreen(
     navigateBack: () -> Unit,
     onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EditViewModel = viewModel(factory = PenyediaViewModel.Factory)
+    viewModel: EditViewModel = viewModel(
+        factory = PenyediaViewModel.Factory
+    )
 ) {
+    val coroutineScope = rememberCoroutineScope()
+
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -31,14 +36,17 @@ fun EditSiswaScreen(
         },
         modifier = modifier
     ) { innerPadding ->
-        val coroutineScope = rememberCoroutineScope()
+
         EntrySiswaBody(
             uiStateSiswa = viewModel.uiStateSiswa,
             onSiswaValueChange = viewModel::updateUiState,
             onSaveClick = {
                 coroutineScope.launch {
-                    viewModel.editSatuSiswa()
-                    navigateBack()
+                    val berhasil = viewModel.editSatuSiswa()
+
+                    if (berhasil) {
+                        navigateBack()
+                    }
                 }
             },
             modifier = Modifier.padding(innerPadding)
